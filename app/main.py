@@ -1,43 +1,48 @@
 
-from fastapi import FastAPI, HTTPException
+import os
+
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from fastapi import Request
 from pydantic import BaseModel
-from pathlib import Path
 
-from app.config import (
-    APP_TITLE,
-    OUTPUT_DIR,
-    BASE_DIR
-)
+from app.config import APP_TITLE, OUTPUT_DIR, BASE_DIR
 from app.data.data_cleaning import clean_all_datasets
 from app.agents.manager_agent import ManagerAgent
 from app.data.review_classification import classify_reviews
+
 
 app = FastAPI(
     title=APP_TITLE,
     description="AI-powered Retail Intelligence Dashboard"
 )
 
+
+# Static files
 app.mount(
     "/static",
     StaticFiles(directory=str(BASE_DIR / "static")),
     name="static"
 )
 
+
+# HTML templates
 templates = Jinja2Templates(
     directory=str(BASE_DIR / "app" / "templates")
 )
 
+
+# Initialize manager agent
 manager = ManagerAgent()
 
 
+# Chat request model
 class ChatRequest(BaseModel):
     question: str
 
 
+# Business data processing
 def get_business_data():
 
     orders, products, reviews = clean_all_datasets()
@@ -50,15 +55,17 @@ def get_business_data():
 
     classified = classify_reviews(reviews)
 
-    classified.to_csv(
-        OUTPUT_DIR / "classified_reviews.csv",
-        index=False
-    )
+    # Save output only during local development
+    if os.getenv("VERCEL") != "1":
+        classified.to_csv(
+            OUTPUT_DIR / "classified_reviews.csv",
+            index=False
+        )
 
     return result
 
 
-
+# Home page
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
 
@@ -68,13 +75,12 @@ def home(request: Request):
     )
 
 
-
+# Dashboard API
 @app.get("/api/dashboard")
 def dashboard():
 
     try:
         result = get_business_data()
-
         return result
 
     except Exception as error:
@@ -84,6 +90,7 @@ def dashboard():
         )
 
 
+# AI Policy Assistant API
 @app.post("/api/chat")
 def chat(request: ChatRequest):
 
@@ -101,6 +108,7 @@ def chat(request: ChatRequest):
         )
 
 
+# Health check API
 @app.get("/api/health")
 def health():
 

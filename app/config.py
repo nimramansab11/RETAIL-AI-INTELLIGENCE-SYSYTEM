@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+IS_VERCEL = os.getenv("VERCEL") == "1"
+
 load_dotenv(BASE_DIR / ".env")
 
 DATA_DIR = BASE_DIR / "datasets"
@@ -26,9 +28,6 @@ APP_DESCRIPTION = (
     "and policy question answering system."
 )
 
-for folder in [
-    OUTPUT_DIR,
-    VISUALIZATION_DIR,
-    CHROMA_DIR
-]:
-    folder.mkdir(parents=True, exist_ok=True)
+if not IS_VERCEL:
+    for folder in [OUTPUT_DIR, VISUALIZATION_DIR, CHROMA_DIR]:
+        folder.mkdir(parents=True, exist_ok=True)

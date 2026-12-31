@@ -1,0 +1,10 @@
+-r requirements.txt
+scikit-learn
+matplotlib
+seaborn
+python-multipart
+pypdf
+python-docx
+sentence-transformers
+chromadb
+langgraph

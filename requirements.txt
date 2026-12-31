@@ -1,16 +1,6 @@
-
 fastapi
-uvicorn[standard]
+uvicorn
 pandas
 numpy
-scikit-learn
-matplotlib
-seaborn
 jinja2
-python-multipart
-pypdf
-python-docx
-sentence-transformers
-chromadb
 python-dotenv
-langgraph
