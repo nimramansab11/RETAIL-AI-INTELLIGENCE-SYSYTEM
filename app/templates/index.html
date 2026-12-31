@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Intelligence AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Retail AI</h2>
+    <p>Intelligence Platform</p>
+
+    <nav>
+        <a href="#overview">Dashboard</a>
+        <a href="#analytics">Sales Analytics</a>
+        <a href="#reviews">Customer Reviews</a>
+        <a href="#assistant">AI Assistant</a>
+    </nav>
+</div>
+
+<main>
+    <header>
+        <div>
+            <h1>Retail Intelligence Dashboard</h1>
+            <p>Business insights powered by AI</p>
+        </div>
+        <span class="status">System Online</span>
+    </header>
+
+    <section id="overview">
+        <h2>Business Overview</h2>
+
+        <div class="cards">
+            <div class="card">
+                <p>Total Orders</p>
+                <h2 id="orders">Loading...</h2>
+            </div>
+
+            <div class="card">
+                <p>Completed Orders</p>
+                <h2 id="completed">Loading...</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Revenue</p>
+                <h2 id="revenue">Loading...</h2>
+            </div>
+
+            <div class="card">
+                <p>Units Sold</p>
+                <h2 id="units">Loading...</h2>
+            </div>
+        </div>
+    </section>
+
+    <section id="analytics">
+        <h2>Sales Analytics</h2>
+
+        <div class="card">
+            <h3>Top Products</h3>
+            <div id="products">Loading product analysis...</div>
+        </div>
+
+        <div class="card">
+            <h3>Monthly Sales</h3>
+            <div id="monthly">Loading monthly analysis...</div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <h2>Customer Review Analysis</h2>
+        <div class="card">
+            <div id="reviews-data">Loading reviews...</div>
+        </div>
+    </section>
+
+    <section id="assistant">
+        <h2>AI Policy Assistant</h2>
+
+        <div class="card">
+            <p>Ask a question about delivery, returns, billing or warranty.</p>
+
+            <div class="chat-input">
+                <input
+                    id="question"
+                    type="text"
+                    placeholder="Ask your question..."
+                >
+                <button onclick="askQuestion()">Ask AI</button>
+            </div>
+
+            <div id="answer"></div>
+        </div>
+    </section>
+
+    <section>
+        <h2>AI Recommendations</h2>
+        <div class="card" id="recommendations">
+            Loading recommendations...
+        </div>
+    </section>
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
